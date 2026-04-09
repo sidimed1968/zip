@@ -1,0 +1,43 @@
+{
+  "entities": {
+    "Assessment": {
+      "title": "Assessment",
+      "description": "Training Needs Assessment Form",
+      "type": "object",
+      "properties": {
+        "region": { "type": "string" },
+        "department": { "type": "string" },
+        "name": { "type": "string" },
+        "whatsapp": { "type": "string" },
+        "educationLevel": { "type": "string" },
+        "lastCertificate": { "type": "string" },
+        "field": { "type": "string" },
+        "yearsOfService": { "type": "string" },
+        "location": { "type": "string" },
+        "q1": { "type": "string" },
+        "q2_1": { "type": "string" },
+        "q2_2": { "type": "string" },
+        "q3_1": { "type": "string" },
+        "q3_2": { "type": "string" },
+        "q4_1": { "type": "string" },
+        "q4_2": { "type": "string" },
+        "q4_3": { "type": "string" },
+        "q5_1": { "type": "string" },
+        "q5_2": { "type": "string" },
+        "q6_1": { "type": "string" },
+        "q6_2": { "type": "string" },
+        "q6_3": { "type": "string" },
+        "q7": { "type": "string" },
+        "createdAt": { "type": "timestamp" },
+        "updatedAt": { "type": "timestamp" }
+      },
+      "required": ["region", "department", "name", "whatsapp", "createdAt", "updatedAt"]
+    }
+  },
+  "firestore": {
+    "/assessments/{assessmentId}": {
+      "schema": { "$ref": "#/entities/Assessment" },
+      "description": "Stores all submitted assessments"
+    }
+  }
+}
