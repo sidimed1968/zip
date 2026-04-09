@@ -1,0 +1,5 @@
+{
+  "name": "Health Education Training Needs",
+  "description": "Training Needs Assessment Form for the National Health Education Program in Mauritania",
+  "requestFramePermissions": ["geolocation"]
+}

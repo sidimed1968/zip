@@ -1,0 +1,62 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+    
+    function hasRequiredFields(fields) {
+      return request.resource.data.keys().hasAll(fields);
+    }
+    
+    function hasOnlyAllowedFields(fields) {
+      return request.resource.data.keys().hasOnly(fields);
+    }
+
+    function isValidAssessment() {
+      let allowedFields = [
+        'region', 'department', 'name', 'whatsapp', 'educationLevel', 
+        'lastCertificate', 'field', 'yearsOfService', 'location',
+        'q1', 'q2_1', 'q2_2', 'q3_1', 'q3_2', 'q4_1', 'q4_2', 'q4_3',
+        'q5_1', 'q5_2', 'q6_1', 'q6_2', 'q6_3', 'q7',
+        'createdAt', 'updatedAt'
+      ];
+      
+      return hasOnlyAllowedFields(allowedFields) &&
+             hasRequiredFields(['region', 'department', 'name', 'whatsapp', 'createdAt', 'updatedAt']) &&
+             request.resource.data.region is string && request.resource.data.region.size() < 100 &&
+             request.resource.data.department is string && request.resource.data.department.size() < 100 &&
+             request.resource.data.name is string && request.resource.data.name.size() < 200 &&
+             request.resource.data.whatsapp is string && request.resource.data.whatsapp.size() < 50 &&
+             request.resource.data.createdAt is timestamp &&
+             request.resource.data.updatedAt is timestamp &&
+             (!('yearsOfService' in request.resource.data) || (request.resource.data.yearsOfService is string)) &&
+             (!('educationLevel' in request.resource.data) || (request.resource.data.educationLevel is string)) &&
+             (!('lastCertificate' in request.resource.data) || (request.resource.data.lastCertificate is string)) &&
+             (!('field' in request.resource.data) || (request.resource.data.field is string)) &&
+             (!('location' in request.resource.data) || (request.resource.data.location is string)) &&
+             (!('q1' in request.resource.data) || (request.resource.data.q1 is string)) &&
+             (!('q2_1' in request.resource.data) || (request.resource.data.q2_1 is string)) &&
+             (!('q2_2' in request.resource.data) || (request.resource.data.q2_2 is string)) &&
+             (!('q3_1' in request.resource.data) || (request.resource.data.q3_1 is string)) &&
+             (!('q3_2' in request.resource.data) || (request.resource.data.q3_2 is string)) &&
+             (!('q4_1' in request.resource.data) || (request.resource.data.q4_1 is string)) &&
+             (!('q4_2' in request.resource.data) || (request.resource.data.q4_2 is string)) &&
+             (!('q4_3' in request.resource.data) || (request.resource.data.q4_3 is string)) &&
+             (!('q5_1' in request.resource.data) || (request.resource.data.q5_1 is string)) &&
+             (!('q5_2' in request.resource.data) || (request.resource.data.q5_2 is string)) &&
+             (!('q6_1' in request.resource.data) || (request.resource.data.q6_1 is string)) &&
+             (!('q6_2' in request.resource.data) || (request.resource.data.q6_2 is string)) &&
+             (!('q6_3' in request.resource.data) || (request.resource.data.q6_3 is string)) &&
+             (!('q7' in request.resource.data) || (request.resource.data.q7 is string));
+    }
+
+    match /assessments/{assessmentId} {
+      allow read: if true;
+      allow create: if isValidAssessment();
+      allow update: if isValidAssessment() && request.resource.data.createdAt == resource.data.createdAt;
+      allow delete: if true;
+    }
+    
+    match /users/{userId} {
+      allow read, write: if false;
+    }
+  }
+}
